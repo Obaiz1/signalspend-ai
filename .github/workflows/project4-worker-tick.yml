@@ -1,12 +1,14 @@
 # Wakes the publishing worker of the Project 4 hosted demo (SignalSpend Publishing Studio on Vercel), which
 # has no always-on process. Each run calls a protected endpoint that does one bounded round of work.
-# Scheduled workflows run only from the default branch, at most every 5 minutes, and GitHub may delay them.
+# Scheduled workflows run only from the default branch, and GitHub may delay or skip them under load.
+# Every 15 minutes, not 5: each call wakes the free Neon database, which sleeps after 5 idle minutes and has a
+# monthly compute allowance that a 5-minute schedule would use up (project4/docs/LIMITATIONS.md).
 # Setup: repository variable P4_WORKER_TICK_URL and secret P4_WORKER_TICK_SECRET (same value as on Vercel).
 name: Project 4 worker tick
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions: {}
